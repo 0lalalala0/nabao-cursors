@@ -8,7 +8,7 @@
 
 ## 下载与使用 · Downloads
 
-[Mac 版](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.1.0/NaBao-Mac.zip) · [Windows 版](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.1.0/NaBao-Windows.zip) · [离线试用页](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.1.0/NaBao-Preview.html) · [透明 PNG 素材](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.1.0/NaBao-PNG.zip)
+[Mac 版](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.2.0/NaBao-Mac.zip) · [Windows 版](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.2.0/NaBao-Windows.zip) · [离线试用页](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.2.0/NaBao-Preview.html) · [透明 PNG 素材](https://github.com/0lalalala0/nabao-cursors/releases/download/v1.2.0/NaBao-PNG.zip)
 
 先下载试用页，用浏览器打开，就能试着点星星、选字和拖动爱心。页面只在本地生效。两个平台的压缩包中也附有试用页和中文说明。
 
@@ -34,7 +34,7 @@
 
 **兼容性**　Mac 应用面向 macOS 12 及以上版本，包含 Apple 芯片与 Intel 两种架构，使用本地签名，未经 Apple 公证。替换指针依赖非公开的系统接口，系统更新可能影响兼容性。Mac 包也提供两套可选的 Mousecape 主题。Windows 安装脚本仅向当前用户添加两套方案，选中并应用后才会切换指针。
 
-[完整使用说明](src/guide.md) · [版本与文件校验值](https://github.com/0lalalala0/nabao-cursors/releases/tag/v1.1.0)
+[完整使用说明](src/guide.md) · [版本与文件校验值](https://github.com/0lalalala0/nabao-cursors/releases/tag/v1.2.0)
 
 ## 从源码构建
 

@@ -78,6 +78,29 @@ export function pen(theme='rose') {
  return outlined('M8 88L12 66L65 13Q72 6 79 12L84 17Q89 23 81 31L29 84Z',grad(theme),ink,3.4,1.9)+
  path('M12 66L29 84L8 88Z','#FFF4E2',ink,3.4)+path('M8 88L10.1 77.1L18 85.75Z',ink)+path('M55.8 22.7L73 39.8M61 17.7L78.6 34.5','none',ink,3.3)+path('M21 63L53.3 30.7','none','white',3.6)+heart(73,21,7.4,'pearl');
 }
+export function paw(down=false,theme='rose'){
+ const fur=grad('pearl'),lw=4.1,halo=lw+5.2;
+ const E=([x,y,rx,ry,r=0],f,s,w)=>ellipse(x,y,rx,ry,f,s,w,'transform="rotate('+r+' '+x+' '+y+')"');
+ if(!down){
+  const toes=[[21,46,9.8,11.8,-32],[36,28,10.4,12.8,-11],[60,28,10.4,12.8,11],[75,46,9.8,11.8,32]];
+  const palm='M48 41C66 41 80 55 80 69C80 81 67 88 48 88C29 88 16 81 16 69C16 55 30 41 48 41Z';
+  const art=toes.map(t=>E(t,'#fff','#fff',halo)).join('')+path(palm,'#fff','#fff',halo)+
+   toes.map(t=>E(t,fur,ink,lw)).join('')+path(palm,fur,ink,lw)+
+   toes.map(([x,y,rx,ry,r])=>E([x,y+1.6,rx*.5,ry*.5,r],grad(theme),ink,1.7)).join('')+
+   toes.map(([x,y,rx,ry,r])=>E([x-rx*.42,y-ry*.5,rx*.22,ry*.14,r-35],'#fff','none',0)).join('')+
+   heart(48,66.5,15,theme)+path('M24 64Q25 56 31 52','none','#fff',2.6,'opacity=".9"');
+  return rotate(art,-10,48,60);
+ }
+ const knuckles=[[27.5,43,9.4,9.4],[41.5,37,10,10],[55.5,37,10,10],[69,43,9.4,9.4]];
+ const body='M19 57C19 45 31 41 48 41C65 41 77 45 77 57V67C77 80 65 87 48 87C31 87 19 80 19 67Z';
+ const art=knuckles.map(t=>E(t,'#fff','#fff',halo)).join('')+path(body,'#fff','#fff',halo)+
+  knuckles.map(t=>E(t,fur,ink,lw)).join('')+path(body,fur,'none',0)+
+  path('M19 57C19 74 22 87 48 87C74 87 77 74 77 57','none',ink,lw)+
+  path('M34.5 46Q35 50 34.4 53M48.5 42Q49 47 48.5 50M62.5 46Q62 50 62.6 53','none',ink,2.6)+
+  knuckles.map(([x,y,rx])=>ellipse(x-rx*.35,y-rx*.45,rx*.26,rx*.15,'#fff','none',0,'opacity=".95"')).join('')+
+  heart(48,67,11.5,theme)+path('M25 62Q25.5 56 29 53','none','#fff',2.4,'opacity=".9"');
+ return rotate(art,-7,48,60);
+}
 export function zoom(plus=true,theme='rose') {
  return stick('M56 56L84 84',grad(theme),10,ink,3.66)+circle(37,37,27,'#fff6fb','#fff',12)+circle(37,37,27,'#FFFAFC',ink,7.8)+circle(37,37,27,'none',grad(theme),3.5)+
  path('M25.6 37H48.4'+(plus?'M37 25.6V48.4':''),'none',ink,5.4)+path('M19 30Q22 21 31 19','none',theme==='rose'?'#FF93A7':'#64D7CD',3.9);
