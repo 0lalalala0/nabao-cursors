@@ -18,7 +18,7 @@ for tone in Rose Mint; do
  done
 done
 for arch in arm64 x86_64; do
-  clang -Os -arch "$arch" -fobjc-arc -fstack-protector-strong -mmacosx-version-min=12.0 -framework Cocoa -Wall src/mac/UI.m -o "work/test/NaBao-$arch"
+  clang -Os -arch "$arch" -fobjc-arc -fstack-protector-strong -mmacosx-version-min=12.0 -framework Cocoa -framework ServiceManagement -Wall src/mac/UI.m -o "work/test/NaBao-$arch"
 done
 lipo -create work/test/NaBao-arm64 work/test/NaBao-x86_64 -output "$bin/NaBao"
 codesign --force --sign - --timestamp=none --identifier local.nabao.plushpointers "$app"

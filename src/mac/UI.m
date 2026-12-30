@@ -1,4 +1,5 @@
 #import "PointerKit.inc"
+#import "Login.inc"
 static NSColor *Hex(unsigned c){
  return [NSColor colorWithSRGBRed:((c>>16)&255)/255.0 green:((c>>8)&255)/255.0 blue:(c&255)/255.0 alpha:1.0];
 }
@@ -125,7 +126,7 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
  Write(self.status,NSMakeRect(657-statusWidth,51,statusWidth,20),12,NSFontWeightMedium,self.active?Hex(0x116655):Hex(0x675F70),NSTextAlignmentCenter);
  NSArray *labels=@[@"箭头颜色",@"指针大小",@"使用范围"];
  for(NSInteger i=0;i<3;i++)Write(labels[i],NSMakeRect(364,102+i*81,284,20),13,NSFontWeightMedium,Hex(0x655D6D),NSTextAlignmentLeft);
- Write(self.detail,NSMakeRect(364,348,296,50),12.3,NSFontWeightRegular,Hex(0x655E6F),NSTextAlignmentLeft);
+ Write(self.detail,NSMakeRect(364,361,296,37),12.0,NSFontWeightRegular,Hex(0x655E6F),NSTextAlignmentLeft);
 }
 @end
 
@@ -144,6 +145,8 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
 @property BOOL dark;
 @property (copy) NSString *applied;
 @property BOOL testing;
+@property BOOL quietStart;
+@property (strong) NSButton *loginBox;
 @end
 @implementation NBApp
 - (NBButton*)button:(NSString*)title rect:(NSRect)b action:(SEL)a{
@@ -189,6 +192,24 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
  self.restoreButton=[self button:@"恢复原指针" rect:NSMakeRect(363,400,126,42) action:@selector(undo:)];
  self.applyButton=[self button:@"应用到 Mac" rect:NSMakeRect(498,400,160,42) action:@selector(apply:)];
  self.applyButton.main=YES;
+ self.loginBox=[NSButton checkboxWithTitle:@"登录时自动应用上次的指针" target:self action:@selector(toggleLogin:)];
+ self.loginBox.frame=NSMakeRect(361,334,300,23);
+ self.loginBox.font=Font(12.5,NSFontWeightRegular);
+ self.loginBox.toolTip=@"登录到这台 Mac 时在后台启动，自动应用上次确认的配色、大小和范围。";
+ self.loginBox.enabled=NO;
+ if(@available(macOS 13.0,*)){self.loginBox.enabled=YES;}
+ else {self.loginBox.title=@"自动登录启动需要 macOS 13 或更高版本";}
+ self.loginBox.state=(!self.testing && NBLoginOn())?NSControlStateValueOn:NSControlStateValueOff;
+ [self.board addSubview:self.loginBox];
+ if(!self.testing){
+  NSDictionary *last=[NSUserDefaults.standardUserDefaults dictionaryForKey:@"LastApplied"];
+  if(last){
+   self.paint.selectedSegment=[last[@"tone"] isEqual:@"Mint"]?1:0;
+   NSInteger size=[last[@"size"] integerValue];
+   self.size.selectedSegment=size==32?0:size==48?2:1;
+   self.scope.selectedSegment=[last[@"arrowOnly"] boolValue]?1:0;
+  }
+ }
  [self changed:nil];[self.window center];
 }
 - (void)toggleLight:(id)sender{
@@ -236,7 +257,7 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
  self.board.active=active;
  self.board.status=active?(saved?@"已应用":@"预览改动"):@"仅预览";
  NSString *note=self.scope.selectedSegment?@"只换普通箭头。选字和链接等沿用原来的指针。":@"点「应用到 Mac」后生效，正常退出时恢复原指针。";
- if(active)note=saved?@"正在使用娜宝指针。关闭窗口或退出应用即可恢复。":[NSString stringWithFormat:@"当前使用 %@。点应用后切换。",self.applied?:@"上一套"];
+ if(active)note=saved?(self.loginBox.state==NSControlStateValueOn?@"关闭窗口会保留指针。按 ⌘Q 退出并恢复原指针。":@"关闭窗口或退出应用即可恢复原指针。"):[NSString stringWithFormat:@"当前使用 %@。点应用后切换。",self.applied?:@"上一套"];
  if(!self.session.available)note=@"当前系统无法替换指针，仍可在左侧预览。";
  if(!self.shapes)note=@"素材不完整，请从原压缩包重新解压。";
  self.board.detail=notice?:note;
@@ -249,6 +270,9 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
  if(self.testing||!self.shapes||!self.session.available)return;
  BOOL ok=[self.session enable:self.shapes onlyArrow:self.scope.selectedSegment==1];
  self.applied=ok?self.configuration:nil;
+ if(ok){
+  [NSUserDefaults.standardUserDefaults setObject:@{@"tone":self.tone,@"size":@(self.pt),@"arrowOnly":@(self.scope.selectedSegment==1)} forKey:@"LastApplied"];
+ }
  NSString *message=nil;
  if(!ok)message=self.session.count?@"部分指针未恢复，请点「恢复原指针」重试。":@"未能应用。请退出其他指针工具后重试。";
  else if(self.session.skipped)message=[NSString stringWithFormat:@"已应用，有 %lu 项沿用系统原样。退出应用时恢复。",(unsigned long)self.session.skipped];
@@ -258,14 +282,45 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
  BOOL ok=[self.session restore];self.applied=nil;
  [self displayState:ok?@"已恢复原指针。你可以继续在左侧试用。":@"部分指针未恢复。可再试一次，或注销后重新登录。"];
 }
+- (void)toggleLogin:(NSButton *)sender {
+ if(self.testing)return;
+ BOOL requested=sender.state==NSControlStateValueOn;
+ NSError *error=nil;
+ BOOL ok=NBSetLogin(requested,&error);
+ sender.state=NBLoginOn()?NSControlStateValueOn:NSControlStateValueOff;
+ if(ok){[self displayState:nil];return;}
+ [self displayState:[NBLoginState() isEqual:@"requires-approval"]?@"请在系统设置的「登录项与扩展」中允许娜宝指针。":@"登录项未更新。请检查系统设置中的登录项。"];
+}
+- (void)applicationDidBecomeActive:(NSNotification*)n {
+ if(self.testing || !self.loginBox)return;
+ NSControlStateValue state=NBLoginOn()?NSControlStateValueOn:NSControlStateValueOff;
+ if(state!=self.loginBox.state){self.loginBox.state=state;[self displayState:nil];}
+}
 - (void)applicationDidFinishLaunching:(NSNotification*)n{
- [self makeWindow];[self.window makeKeyAndOrderFront:nil];
- [NSApp activateIgnoringOtherApps:YES];
+ BOOL fromLogin=self.quietStart || NBLoginLaunch();
+ [self makeWindow];
+ BOOL enabled=NBLoginOn();
+ if(enabled)[self apply:nil];
+ if(enabled && fromLogin && self.session.count) {
+  [self.window orderOut:nil];
+  [NSApp hide:nil];
+  return;
+ }
+ [self.window makeKeyAndOrderFront:nil];
+ if(!fromLogin)[NSApp activateIgnoringOtherApps:YES];
+}
+- (void)showWindow:(id)sender {
+ [NSApp unhide:nil];
+ if(self.window.miniaturized)[self.window deminiaturize:nil];
+ [self.window makeKeyAndOrderFront:nil];
 }
 - (BOOL)applicationShouldHandleReopen:(NSApplication*)sender hasVisibleWindows:(BOOL)visible{
- if(!visible){[self.window deminiaturize:nil];[self.window makeKeyAndOrderFront:nil];}return YES;
+ if(!visible || !self.window.isVisible)[self showWindow:nil];return YES;
 }
 - (BOOL)windowShouldClose:(NSWindow *)sender {
+ if(self.session.count && NBLoginOn()){
+  [NSApp hide:nil];return NO;
+ }
  [NSApp terminate:nil];return NO;
 }
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)s{
@@ -299,6 +354,9 @@ static NSString *assetKey(NSString *tone,NSInteger i,NSInteger frame) {
 @end
 int main(int argc,const char* argv[]) {
  @autoreleasepool {
+  if(argc==2 && (!strcmp(argv[1],"--enable-login") || !strcmp(argv[1],"--disable-login") || !strcmp(argv[1],"--login-status"))){
+    return (int)NBLoginCommand([NSString stringWithUTF8String:argv[1]]);
+  }
   [NSApplication sharedApplication];
   if(argc==2&&strcmp(argv[1],"--check")==0){
    [NSApp setActivationPolicy:NSApplicationActivationPolicyProhibited];return [[[NBSession alloc]initForTest:YES] check];
@@ -308,9 +366,11 @@ int main(int argc,const char* argv[]) {
   }
   [NSApp setActivationPolicy:NSApplicationActivationPolicyRegular];
   static NBApp *delegate;delegate=[NBApp new];NSApp.delegate=delegate;
+  delegate.quietStart=[NSProcessInfo.processInfo.arguments containsObject:@"--login-start"];
   NSMenu *bar=[NSMenu new];NSMenuItem *app=[NSMenuItem new];[bar addItem:app];NSMenu *menu=[NSMenu new];
   [menu addItemWithTitle:@"关于娜宝指针" action:@selector(orderFrontStandardAboutPanel:) keyEquivalent:@""];
   [menu addItem:NSMenuItem.separatorItem];
+  NSMenuItem *show=[menu addItemWithTitle:@"显示娜宝指针" action:@selector(showWindow:) keyEquivalent:@"0"];show.target=delegate;
   [menu addItemWithTitle:@"隐藏娜宝指针" action:@selector(hide:) keyEquivalent:@"h"];
   [menu addItemWithTitle:@"退出并恢复指针" action:@selector(terminate:) keyEquivalent:@"q"];
   app.submenu=menu;NSApp.mainMenu=bar;
