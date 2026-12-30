@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.png binary
+*.icns binary
+*.zip binary
+*.cur binary
+*.ani binary
+*.cape binary
+*.cmd text eol=crlf

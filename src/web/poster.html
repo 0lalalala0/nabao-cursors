@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>娜宝指针 · 五种表情</title><style>
+*{box-sizing:border-box}
+body{margin:0;color:#463341;background:linear-gradient(110deg,#fff8f6,#ffe0e7);position:relative;font:20px/1.5 "PingFang SC",sans-serif;width:1400px;height:632px;overflow:hidden}
+.top{padding:47px 69px 0;display:flex;align-items:center;justify-content:space-between}
+h1,p{margin:0}h1{font-size:43px;font-weight:700;letter-spacing:.055em;display:flex;align-items:center;gap:14px}h1 svg{width:48px;height:48px}
+.top p{font:540 23px "Avenir Next",sans-serif;color:#82616d;letter-spacing:1px}.top b{font-weight:400;color:#cc879d;padding:0 9px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);height:314px;align-items:start;position:relative;margin:30px 45px 0}
+figure{margin:0;display:flex;align-items:center;flex-direction:column;gap:18px}figure img{width:203px;height:203px;filter:drop-shadow(0 7px 9px #b052701f)}
+figcaption{font-size:23px;font-weight:550;letter-spacing: .065em}
+.strap{position:absolute;bottom:0;left:0;right:0;background:#213743;color:#effafc;display:flex;align-items:center;gap:35px;padding:0 75px;height:177px}
+.colors{flex:1}.colors>div{display:flex;align-items:center;gap:14px;margin:12px 0;font-size:22px;font-weight:520}
+.colors i{display:block;border:3px solid #fff9;width:20px;height:20px;box-shadow:0 2px 3px #132c3e4d;border-radius:100%;background:linear-gradient(#ffbace,#ed668c)}
+.colors .sea{background:linear-gradient(#a2fcf2,#3abaaf)}
+.samples{flex:7;display:flex;justify-content:space-between;align-items:center;padding-left:59px;border-left:1px solid #57717f}
+.samples img{width:76px;height:76px}
+.orn{position:absolute;z-index:-1;width:100%;height:100%;inset:0;pointer-events:none}
+</style>
+<body><svg class="orn" viewBox="0 0 1400 632" fill="none" aria-hidden="true"><defs>
+<pattern id="g" width="118" height="118" patternUnits="userSpaceOnUse"><path d="M0 0L118 118M118 0L0 118M59 0L118 59L59 118L0 59Z" stroke="#fff" stroke-width="1.35" opacity=".29"/></pattern><path id="s" d="M0-21Q2-1 17 0Q2 1 0 21Q-2 1-17 0Q-2-1 0-21" fill="white"/></defs>
+<path fill="url(#g)" d="M0 0H1400V500H0Z"/><use href="#s" x="314" y="182"/><use href="#s" x="580" y="322"/><use href="#s" x="836" y="160"/><use href="#s" x="1099" y="328"/><g fill="#fff"><circle cx="332" cy="158" r="4"/><circle cx="566" cy="339" r="3"/><circle cx="850" cy="144" r="3"/><circle cx="1084" cy="348" r="4"/></g></svg>
+<div class="top"><h1><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 4L32 15Q35 16 31 17L21 20Q19 20 18 23L15 33Q14 36 13 32Z" fill="#ff849e" stroke="#51384d" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 9L21 14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M31 22Q32 28 38 29Q32 30 31 36Q30 30 24 29Q30 28 31 22" fill="#d4627f"/></svg>娜宝指针</h1><p>macOS <b>+</b> Windows</p></div>
+<div class="row" id="poses"></div>
+<div class="strap"><div class="colors"><div><i></i>樱花粉</div><div><i class="sea"></i>薄荷青</div></div><div id="samples" class="samples"></div></div>
+<script>
+const p=['Arrow','Hand','Help','No','AppStarting'];
+for(let [i,k] of p.entries())document.querySelector('#poses').innerHTML+='<figure><img src="../../dist/Assets/Rose/'+k+'.png"><figcaption>'+['正常选择','悬停链接','查看帮助','不可操作','后台运行'][i]+'</figcaption></figure>';
+for(let k of ['Arrow','Hand','Wait','IBeam','Crosshair','SizeWE','SizeAll','NWPen','Grab','ZoomIn'])document.querySelector('#samples').innerHTML+='<img src="../../work/samples/Mint/'+k+'-256-0.png">';
+</script></body></html>

@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/work/
+/out/
+/releases/
+.DS_Store
+._*
+*.log
+*.zip
+.env
+.env.*
+*.local
+__pycache__/
+*.pyc

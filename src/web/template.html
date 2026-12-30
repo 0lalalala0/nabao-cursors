@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hans">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>娜宝指针 · 离线试用</title>
+<style>/*CSS*/</style></head>
+<body><div class="wrap">
+<header>
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 4L32 15Q35 16 31 17L21 20Q19 20 18 23L15 33Q14 36 13 32Z" fill="var(--sky)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 9L21 14" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M31 22Q32 28 38 29Q32 30 31 36Q30 30 24 29Q30 28 31 22" fill="var(--sky)"/></svg><h1>娜宝指针</h1></div>
+<div class="toolbar">
+<div class="switch" role="group" aria-label="箭头颜色">
+<button type="button" data-tone="Rose" aria-pressed="true"><i class="pink"></i>樱花粉</button>
+<button type="button" data-tone="Mint" aria-pressed="false"><i class="mint"></i>薄荷青</button></div>
+<div class="switch" role="group" aria-label="指针大小"><button data-size="32" aria-pressed="false">32</button><button data-size="40" aria-pressed="true">40</button><button data-size="48" aria-pressed="false">48</button></div>
+<button type="button" id="night" title="切换深浅背景" aria-label="切换深浅背景" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<main>
+<div class="shelf">
+<section class="stage" id="stage" aria-label="指针试用区">
+<svg class="orbit" viewBox="0 0 640 400" fill="none" aria-hidden="true"><ellipse transform="rotate(-18 331 206)" cx="331" cy="206" rx="236" ry="125" stroke="currentColor" stroke-width="1.7" stroke-dasharray="4 7"/><path d="M138 75Q140 99 161 101Q140 103 138 127Q135 104 115 101Q135 99 138 75M468 285Q470 303 485 305Q470 306 468 325Q466 307 450 305Q466 303 468 285M500 70Q502 83 513 84Q501 86 500 99Q498 86 488 84Q499 83 500 70" fill="currentColor"/><g fill="currentColor"><circle cx="163" cy="73" r="4"/><circle cx="492" cy="320" r="3"/></g></svg>
+<div class="copy"><h2 id="label" aria-live="polite">正常选择</h2><p id="desc"></p><div class="actual"><div id="scaleBox"><img id="mini" alt="原尺寸指针"></div><span id="pixel"></span></div></div>
+<div class="hero" id="hero"><img id="large" alt="娜宝指针放大预览" draggable="false"></div>
+<button id="target" aria-label="点击星星试手感">
+<svg viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="st" x1="15%" y1="5%" x2="65%" y2="90%"><stop stop-color="#FFF8BE"/><stop offset=".56" stop-color="#FFDC81"/><stop offset="1" stop-color="#FBA953"/></linearGradient></defs>
+<path d="M31 9Q36 0 41 9L48 21Q49 23 52 23L64 25Q73 27 66 35L57 44Q56 45 56 49L58 61Q60 70 50 66L39 60Q36 58 33 60L21 66Q12 70 14 61L16 48Q16 45 14 43L6 35Q-1 27 8 25L21 23Q24 23 25 20Z" fill="url(#st)" stroke="white" stroke-width="3"/><path d="M23 29Q27 29 31 21" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/></svg>
+<span>用箭尖点亮星星</span><em id="score" aria-live="polite">已点亮 0 次</em>
+</button>
+</section>
+<nav class="samples" id="poses" aria-label="试试不同表情"></nav>
+</div>
+<div class="widgets">
+<div class="widget"><label for="selectText">试试选字</label><input id="selectText" value="娜宝的耳尖是粉色的。" spellcheck="false"></div>
+<div class="widget"><h3>拖动爱心</h3><div id="bar" class="dragbar"><button type="button" id="drag" role="slider" aria-label="拖动小爱心" aria-valuemin="0" aria-valuemax="100" aria-valuenow="43"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C10 23 2 18 2 11C2 3 11 1 16 8C21 1 30 3 30 11C30 18 22 23 16 28Z" fill="currentColor" stroke="#fff" stroke-width="2"/><path d="M7 11Q7 8 10 8" fill="none" stroke="white" stroke-linecap="round" stroke-width="2.5"/></svg></button></div></div>
+</div>
+</main>
+<footer><span>仅在本页试用<span class="desktop">，不会更改电脑设置</span>。</span><button type="button" id="how">Mac 和 Windows 怎么用？</button></footer>
+</div>
+<dialog id="guide"><h2>在电脑上使用娜宝</h2>
+<h3>Mac</h3><p>打开「娜宝指针.app」，选好颜色和大小，点「应用到 Mac」。如果只想换普通指针，先选「只换箭头」。正常退出应用会恢复原指针。</p>
+<h3>Windows</h3><p>完整解压 Windows 包，运行 Install.cmd。在「鼠标属性」的「指针」标签页选择 NaBao - Rose 或 NaBao - Mint，点「应用」。想只换普通箭头，可以直接浏览并选择对应文件夹的 Arrow.cur。</p>
+<button type="button" id="close">知道了</button></dialog>
+<script>
+/*DATA*/
+/*JS*/
+</script></body></html>

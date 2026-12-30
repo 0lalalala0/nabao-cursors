@@ -1,0 +1,25 @@
+{
+  "name": "nabao-cursors",
+  "version": "1.0.0",
+  "private": true,
+  "description": "娜宝鼠标指针 · macOS 和 Windows",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node src/compile.mjs && node src/windows.mjs && node src/web/build.mjs && node src/web/board.mjs",
+    "build:mac": "python3 src/cape.py && bash src/mac/build.sh",
+    "test": "node src/checkwin.mjs",
+    "test:mac": "python3 src/audit.py && codesign --verify --deep --strict --all-architectures \"dist/Mac/娜宝指针.app\"",
+    "package:mac": "python3 src/release.py"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "ani-cursor": "2.3.1",
+    "decode-ico": "0.4.1",
+    "esbuild": "0.28.2"
+  }
+}
